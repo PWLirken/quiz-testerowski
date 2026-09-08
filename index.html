@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natatkowy Quiz Testerowski</title>
+<meta name="description" content="Quiz ISTQB CTFL 4.0 — pytania przykładowe z uzasadnieniami.">
+<meta name="theme-color" content="#f472b6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Quiz Testerowski">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff0f6; --bg2:#ffe3ef;
+    --card:#fffafc; --card2:#ffe9f3; --card3:#fdd7e8;
+    --text:#5c2144; --muted:#b07a97;
+    --pink:#f472b6; --hot:#ec4899; --deep:#d63384; --lav:#c084fc;
+    --good:#34a853; --goodbg:#e7f7ec; --bad:#e5484d; --badbg:#fdecec;
+    --border:#f9c1dc;
+    font-size:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Quicksand','Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif; font-weight:600;
+    background:var(--bg); color:var(--text);
+    min-height:100vh; display:flex; justify-content:center;
+    padding:calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+            calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+    background-image:
+      radial-gradient(circle at 12% 8%, #ffd6e955 0, transparent 30%),
+      radial-gradient(circle at 88% 20%, #f3d9ff55 0, transparent 32%),
+      radial-gradient(circle at 50% 95%, #ffe0ec66 0, transparent 40%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* ── floating cuties in the background ── */
+  .floaties{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .floaties span{
+    position:absolute; bottom:-60px; font-size:1.5rem; opacity:.5;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(-8deg); opacity:0;}
+    12%{opacity:.55;}
+    88%{opacity:.4;}
+    100%{transform:translateY(-115vh) rotate(14deg); opacity:0;}
+  }
+  .app{width:100%; max-width:860px; position:relative; z-index:1;}
+
+  /* ── header ── */
+  header{text-align:center; margin-bottom:24px; animation:popIn .6s cubic-bezier(.2,1.4,.4,1);}
+  .mascot{font-size:2.6rem; display:inline-block; animation:bounce 2.6s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-8px) rotate(4deg);}}
+  header h1{
+    font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-size:2.15rem; font-weight:800; letter-spacing:.5px; line-height:1.1;
+    background:linear-gradient(90deg,var(--hot),var(--lav),var(--hot));
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center;}}
+  header p{color:var(--muted); font-size:.85rem; margin-top:4px;}
+  header p::before{content:"🌸 ";} header p::after{content:" 🌸";}
+
+  /* ── cards ── */
+  .card{
+    background:var(--card); border:3px solid var(--border); border-radius:26px; padding:28px;
+    box-shadow:0 10px 34px #ec489926, 0 2px 0 4px #ffffff inset;
+    position:relative; animation:popIn .5s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes popIn{from{transform:scale(.94) translateY(12px); opacity:0;} to{transform:none; opacity:1;}}
+  .card::before{
+    content:"🎀"; position:absolute; top:-19px; left:50%; transform:translateX(-50%);
+    font-size:1.7rem; filter:drop-shadow(0 2px 3px #ec489940);
+  }
+  .hidden{display:none!important;}
+  h2{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-size:1.45rem; font-weight:700; margin-bottom:8px;}
+  h3{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-size:1.05rem; margin-top:24px; color:var(--muted);}
+
+  /* ── start screen ── */
+  .modes{display:grid; gap:16px; grid-template-columns:1fr 1fr; margin-top:18px;}
+  .mode-btn{
+    background:linear-gradient(160deg,var(--card2),var(--card3));
+    border:3px solid var(--border); border-radius:22px; padding:22px; min-height:56px;
+    cursor:pointer; text-align:left; color:var(--text); transition:.18s cubic-bezier(.2,1.4,.4,1);
+    font-family:inherit; position:relative; overflow:hidden;
+  }
+  .mode-btn::after{
+    content:"💮"; position:absolute; right:-14px; bottom:-16px; font-size:4.4rem; opacity:.16;
+    transform:rotate(-12deg); transition:.25s;
+  }
+  .mode-btn:hover{border-color:var(--hot); transform:translateY(-4px) rotate(-.6deg); box-shadow:0 10px 22px #ec489930;}
+  .mode-btn:hover::after{transform:rotate(6deg) scale(1.15); opacity:.3;}
+  .mode-btn:active{transform:scale(.985);}
+  .mode-btn .big{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:6px; display:block;}
+  .mode-btn .sub{color:var(--muted); font-size:.85rem; font-weight:600;}
+
+  /* ── progress ── */
+  .progress-wrap{display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+  .progress-bar{
+    flex:1; height:18px; background:var(--card2); border-radius:12px; overflow:hidden;
+    border:2px solid var(--border); position:relative;
+  }
+  .progress-fill{
+    height:100%; width:0;
+    background:repeating-linear-gradient(-45deg,var(--pink) 0 12px,var(--hot) 12px 24px);
+    transition:width .4s cubic-bezier(.2,1,.4,1); border-radius:9px;
+  }
+  .progress-cat{
+    position:absolute; top:50%; transform:translate(-70%,-54%); font-size:1.05rem;
+    transition:left .4s cubic-bezier(.2,1,.4,1); left:0;
+  }
+  .progress-label{
+    font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-weight:700; font-size:.95rem; color:var(--deep);
+    background:var(--card2); border:2px solid var(--border); border-radius:14px; padding:4px 12px;
+    white-space:nowrap;
+  }
+  .progress-label::before{content:"🐾 ";}
+
+  /* ── question ── */
+  .qmeta{font-size:.72rem; color:var(--muted); margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;}
+  .qmeta span{background:var(--card2); border:1.5px solid var(--border); padding:3px 11px; border-radius:20px; font-weight:700;}
+  .qtext{font-size:1.04rem; line-height:1.6; margin-bottom:16px; white-space:pre-wrap; overflow-wrap:anywhere;}
+  .qimg{
+    max-width:100%; height:auto; background:#fff; border:3px solid var(--border); border-radius:18px;
+    padding:12px; margin:0 0 16px; display:block; box-shadow:0 4px 14px #ec489918;
+  }
+  .multi-hint{
+    color:var(--deep); font-size:.85rem; margin-bottom:12px; font-weight:700;
+    background:var(--card2); border:2px dashed var(--pink); border-radius:14px; padding:8px 14px; display:inline-block;
+  }
+  .multi-hint::before{content:"💕 ";}
+  .opt{
+    display:flex; gap:12px; align-items:flex-start; background:var(--card2);
+    border:3px solid var(--border); border-radius:18px; padding:14px 16px; margin-bottom:11px;
+    min-height:52px; cursor:pointer; transition:.16s cubic-bezier(.2,1.2,.4,1); line-height:1.5;
+    position:relative; overflow-wrap:anywhere;
+  }
+  .opt:hover{border-color:var(--pink); transform:translateX(4px);}
+  .opt:active{transform:scale(.99);}
+  .opt input{
+    appearance:none; -webkit-appearance:none; margin-top:2px; width:24px; height:24px; flex-shrink:0;
+    border:2.5px solid var(--pink); border-radius:8px; background:#fff; cursor:pointer;
+    display:grid; place-content:center; transition:.15s;
+  }
+  .opt input::before{content:"💗"; font-size:.8rem; transform:scale(0); transition:.18s cubic-bezier(.2,1.6,.4,1);}
+  .opt input:checked{background:#ffe1ef; border-color:var(--hot);}
+  .opt input:checked::before{transform:scale(1);}
+  .opt.sel{border-color:var(--hot); background:#ffe6f2;}
+  .opt.correct{border-color:var(--good); background:var(--goodbg); padding-right:44px;}
+  .opt.correct::after{content:"😻"; position:absolute; right:12px; top:10px;}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg); padding-right:44px;}
+  .opt.wrong::after{content:"🙀"; position:absolute; right:12px; top:10px;}
+  .opt.locked{cursor:default;}
+  .opt.locked:hover{transform:none;}
+  .opt .letter{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-weight:800; color:var(--deep); flex-shrink:0;}
+
+  .feedback{border-radius:18px; padding:16px 18px; margin-top:16px; font-weight:700; border:3px solid transparent; animation:popIn .35s cubic-bezier(.2,1.4,.4,1);}
+  .feedback.ok{background:var(--goodbg); color:var(--good); border-color:#bfe6cb;}
+  .feedback.nok{background:var(--badbg); color:var(--bad); border-color:#f6c6c8;}
+  .just{
+    margin-top:12px; background:var(--card2); border:2px solid var(--border); border-left:6px solid var(--lav);
+    border-radius:16px; padding:16px 18px; font-size:.9rem; line-height:1.65;
+    white-space:pre-wrap; overflow-wrap:anywhere; animation:popIn .4s cubic-bezier(.2,1.4,.4,1);
+  }
+  .just b{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; color:#9333ea; display:block; margin-bottom:6px;}
+  .just b::before{content:"🌷 ";}
+
+  /* ── buttons ── */
+  .btn{
+    font-family:'Baloo 2','Segoe UI',system-ui,sans-serif;
+    background:linear-gradient(135deg,var(--pink),var(--hot)); color:#fff; border:none;
+    font-weight:800; font-size:1.05rem; letter-spacing:.4px; padding:14px 36px; min-height:52px;
+    border-radius:40px;
+    cursor:pointer; margin-top:18px; transition:.18s cubic-bezier(.2,1.4,.4,1);
+    box-shadow:0 6px 16px #ec489945, 0 -3px 0 2px #d6338440 inset;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.03); box-shadow:0 10px 22px #ec489960;}
+  .btn:active{transform:translateY(0) scale(.98);}
+  .btn:disabled{opacity:.4; cursor:not-allowed; transform:none; box-shadow:none;}
+  .btn.ghost{
+    background:var(--card2); color:var(--deep); border:3px solid var(--border); box-shadow:none;
+  }
+  .btn.ghost:hover{border-color:var(--hot); box-shadow:0 6px 14px #ec489930;}
+  .btn.small{font-size:.9rem; padding:10px 20px; min-height:44px;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+
+  /* ── stats ── */
+  .stats-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;}
+  .score-ring{
+    width:170px; height:170px; border-radius:50%; margin:8px auto 16px;
+    display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(var(--hot) calc(var(--pct)*1%), var(--card3) 0);
+    box-shadow:0 8px 24px #ec489930; animation:spin-in .7s cubic-bezier(.2,1.2,.4,1);
+  }
+  @keyframes spin-in{from{transform:rotate(-100deg) scale(.7); opacity:0;} to{transform:none; opacity:1;}}
+  .score-inner{
+    width:132px; height:132px; border-radius:50%; background:var(--card);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    border:3px solid var(--border);
+  }
+  .score-inner .cat{font-size:1.5rem; line-height:1;}
+  .score-inner .pct{font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; font-size:1.7rem; font-weight:800; color:var(--deep); line-height:1;}
+  .score-inner .frac{color:var(--muted); font-size:.85rem;}
+  #s-comment{text-align:center; color:var(--muted); margin-bottom:8px; font-weight:700;}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table{width:100%; border-collapse:separate; border-spacing:0 6px; margin-top:8px; font-size:.9rem; min-width:420px;}
+  th{color:var(--muted); font-weight:700; font-size:.74rem; text-transform:uppercase; letter-spacing:.8px; text-align:left; padding:4px 14px;}
+  td{padding:10px 14px; background:var(--card2); border-top:2px solid var(--border); border-bottom:2px solid var(--border);}
+  td:first-child{border-left:2px solid var(--border); border-radius:14px 0 0 14px;}
+  td:last-child{border-right:2px solid var(--border); border-radius:0 14px 14px 0; font-family:'Baloo 2','Segoe UI',system-ui,sans-serif; color:var(--deep); font-weight:700;}
+
+  /* ── instalacja ── */
+  #install-box{
+    margin-top:16px; background:var(--card2); border:2px dashed var(--pink); border-radius:18px;
+    padding:14px 16px; font-size:.85rem; line-height:1.5;
+  }
+  #install-box .btn{margin-top:10px;}
+
+  /* ── heart burst ── */
+  .burst{position:fixed; pointer-events:none; z-index:50; font-size:1.3rem; animation:burst 1s ease-out forwards;}
+  @keyframes burst{
+    0%{transform:translate(0,0) scale(.6); opacity:1;}
+    100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot)); opacity:0;}
+  }
+  footer{
+    text-align:center; margin-top:22px; color:var(--muted); font-size:.78rem; font-weight:600;
+  }
+
+  /* ── telefon ── */
+  @media(max-width:640px){
+    :root{font-size:15px;}
+    .modes{grid-template-columns:1fr;}
+    .card{padding:20px 16px; border-radius:22px;}
+    header h1{font-size:1.75rem;}
+    .mascot{font-size:2.2rem;}
+    .btn{width:100%; padding:14px 20px;}
+    .btn.small{width:auto;}
+    .stats-top .btn{width:auto;}
+    .score-ring{width:150px; height:150px;}
+    .score-inner{width:116px; height:116px;}
+    .opt{padding:13px 14px;}
+    .floaties span{font-size:1.2rem; opacity:.35;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
+    .floaties{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties"></div>
+<div class="app">
+  <header>
+    <div class="mascot">🐱</div>
+    <h1>Natatkowy Quiz Testerowski</h1>
+    <p>ISTQB® CTFL 4.0 — pytania przykładowe (zbiory A–F)</p>
+  </header>
+
+  <!-- START -->
+  <div id="screen-start" class="card">
+    <h2>Miau! Wybierz tryb quizu 🐾</h2>
+    <div class="modes">
+      <button class="mode-btn" onclick="startQuiz('10 losowych')">
+        <span class="big">🎲 10 losowych pytań</span>
+        <span class="sub">Szybka rozgrzewka — 10 niepowtarzających się pytań wylosowanych z całej bazy.</span>
+      </button>
+      <button class="mode-btn" onclick="startQuiz('wszystkie')">
+        <span class="big">📚 Wszystkie pytania</span>
+        <span class="sub">Pełny kocimaraton — cała baza pytań w losowej kolejności.</span>
+      </button>
+    </div>
+    <button class="btn ghost" onclick="goStats()" style="width:100%">📊 Statystyki — ostatnie wyniki</button>
+    <div id="install-box" class="hidden"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="pfill"></div>
+        <div class="progress-cat" id="pcat">🐈</div>
+      </div>
+      <div class="progress-label" id="plabel">1/10</div>
+    </div>
+    <div class="qmeta" id="qmeta"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="qimgs"></div>
+    <div class="multi-hint hidden" id="multihint">To pytanie ma więcej niż jedną poprawną odpowiedź!</div>
+    <div id="opts"></div>
+    <div id="feedback"></div>
+    <div id="just"></div>
+    <button class="btn" id="btn-confirm" onclick="confirmAnswer()" disabled>Zatwierdź 💌</button>
+    <button class="btn hidden" id="btn-next" onclick="nextQuestion()">Dalej 🐾</button>
+    <button class="btn ghost small" onclick="abortQuiz()">✖ Przerwij</button>
+  </div>
+
+  <!-- STATS -->
+  <div id="screen-stats" class="card hidden">
+    <div class="stats-top">
+      <h2>Twój wynik</h2>
+      <button class="btn ghost small" onclick="goStart()" style="margin-top:0">🔄 Zagraj ponownie</button>
+    </div>
+    <div class="score-ring" id="ring">
+      <div class="score-inner">
+        <div class="cat" id="s-cat">😺</div>
+        <div class="pct" id="s-pct">0%</div>
+        <div class="frac" id="s-frac">0/10</div>
+      </div>
+    </div>
+    <div id="s-comment"></div>
+    <h3 id="hist-title">Ostatnie wyniki</h3>
+    <div class="table-wrap">
+      <table id="hist"><thead><tr><th>Data</th><th>Tryb</th><th>Wynik</th><th>Procent</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="btn-row" id="hist-tools"></div>
+  </div>
+
+  <footer>zrobione z 💖 (i odrobiną kociej pomocy 🐱) — powodzenia na egzaminie!</footer>
+</div>
+
+<script src="pytania.js"></script>
+<script>
+const BASE = (typeof PYTANIA !== 'undefined') ? PYTANIA : [];   // cała baza pytań
+let quiz = [];          // pytania bieżącej sesji
+let idx = 0, good = 0, mode = '';
+let confirmed = false;
+
+/* ── wyniki: localStorage zamiast serwera ── */
+const STORE = 'ntq_wyniki_v1';
+
+function readResults(){
+  try { const r = JSON.parse(localStorage.getItem(STORE) || '[]'); return Array.isArray(r) ? r : []; }
+  catch(e){ return []; }
+}
+function saveResult(rec){
+  try {
+    const all = readResults();
+    all.push(rec);
+    localStorage.setItem(STORE, JSON.stringify(all.slice(-200)));
+  } catch(e){ /* prywatne okno / brak miejsca — trudno, quiz i tak działa */ }
+}
+function stamp(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+
+/* tło: unoszące się kotki, kwiatki, serduszka */
+(function(){
+  const box = document.getElementById('floaties');
+  const emo = ['🌸','💖','🐱','🌷','💕','🎀','🐾','🌺','💗','😺'];
+  for(let i=0;i<16;i++){
+    const s = document.createElement('span');
+    s.textContent = emo[i % emo.length];
+    s.style.left = (Math.random()*98)+'%';
+    s.style.animationDuration = (14+Math.random()*16)+'s';
+    s.style.animationDelay = (-Math.random()*22)+'s';
+    s.style.fontSize = (0.9+Math.random()*1.1)+'rem';
+    box.appendChild(s);
+  }
+})();
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function startQuiz(m){
+  if(!BASE.length){ alert('Nie udało się wczytać bazy pytań (pytania.js).'); return; }
+  mode = m;
+  const pool = shuffle([...BASE]);
+  quiz = (m === '10 losowych') ? pool.slice(0,10) : pool;
+  idx = 0; good = 0;
+  show('quiz');
+  renderQuestion();
+}
+
+function abortQuiz(){
+  if(confirm('Przerwać quiz? Wynik nie zostanie zapisany.')) goStart();
+}
+
+function show(name){
+  for(const s of ['start','quiz','stats']) document.getElementById('screen-'+s).classList.add('hidden');
+  document.getElementById('screen-'+name).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  confirmed = false;
+  const q = quiz[idx];
+  document.getElementById('plabel').textContent = (idx+1)+'/'+quiz.length;
+  const pct = idx/quiz.length*100;
+  document.getElementById('pfill').style.width = pct+'%';
+  document.getElementById('pcat').style.left = pct+'%';
+  document.getElementById('qmeta').innerHTML =
+    `<span>Zbiór ${q.zbior} • nr ${q.nr}</span><span>${q.lo||''} ${q.k?'('+q.k+')':''}</span>`;
+  document.getElementById('qtext').textContent = q.pytanie;
+  const imgBox = document.getElementById('qimgs');
+  imgBox.innerHTML = '';
+  if(q.obrazki){
+    for(const src of q.obrazki){
+      const im = document.createElement('img');
+      im.src = src; im.className = 'qimg'; im.alt = 'Diagram lub tabela do pytania';
+      im.loading = 'lazy'; im.decoding = 'async';
+      imgBox.appendChild(im);
+    }
+  }
+  document.getElementById('multihint').classList.toggle('hidden', !q.multi);
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('just').innerHTML = '';
+  const wrap = document.getElementById('opts');
+  wrap.innerHTML = '';
+  for(const [L, txt] of Object.entries(q.opcje)){
+    const lab = document.createElement('label');
+    lab.className = 'opt'; lab.dataset.letter = L;
+    lab.innerHTML = `<input type="checkbox" onchange="onCheck(this)"><span class="letter">${L})</span><span>${escapeHtml(txt)}</span>`;
+    wrap.appendChild(lab);
+  }
+  document.getElementById('btn-confirm').classList.remove('hidden');
+  document.getElementById('btn-confirm').disabled = true;
+  document.getElementById('btn-next').classList.add('hidden');
+}
+
+function onCheck(cb){
+  if(confirmed){ cb.checked = !cb.checked; return; }
+  cb.closest('.opt').classList.toggle('sel', cb.checked);
+  const any = [...document.querySelectorAll('#opts input')].some(i=>i.checked);
+  document.getElementById('btn-confirm').disabled = !any;
+}
+
+function heartBurst(x, y){
+  const emo = ['💖','💕','🌸','✨','💗'];
+  for(let i=0;i<10;i++){
+    const s = document.createElement('div');
+    s.className = 'burst';
+    s.textContent = emo[i % emo.length];
+    s.style.left = x+'px'; s.style.top = y+'px';
+    s.style.setProperty('--dx', (Math.random()*220-110)+'px');
+    s.style.setProperty('--dy', (-40-Math.random()*160)+'px');
+    s.style.setProperty('--rot', (Math.random()*80-40)+'deg');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 1100);
+  }
+}
+
+function confirmAnswer(){
+  if(confirmed) return;
+  confirmed = true;
+  const q = quiz[idx];
+  const correct = new Set(q.poprawna.split(''));
+  const chosen = new Set();
+  document.querySelectorAll('#opts .opt').forEach(o=>{
+    const L = o.dataset.letter;
+    const inp = o.querySelector('input');
+    if(inp.checked) chosen.add(L);
+    inp.disabled = true;
+    o.classList.add('locked');
+    if(correct.has(L)) o.classList.add('correct');
+    else if(inp.checked) o.classList.add('wrong');
+  });
+  const ok = chosen.size===correct.size && [...chosen].every(l=>correct.has(l));
+  if(ok) good++;
+  const fb = document.getElementById('feedback');
+  const letters = [...correct].join(', ').toUpperCase();
+  fb.innerHTML = ok
+    ? '<div class="feedback ok">😻 Miau! Dobrze! Poprawna odpowiedź: '+letters+'</div>'
+    : '<div class="feedback nok">🙀 Ojoj, tym razem nie… Poprawna odpowiedź: '+letters+'</div>';
+  if(ok){
+    const b = document.getElementById('btn-confirm').getBoundingClientRect();
+    heartBurst(b.left + b.width/2, b.top);
+  }
+  if(q.uzasadnienie){
+    document.getElementById('just').innerHTML =
+      '<div class="just"><b>Uzasadnienie</b>'+escapeHtml(readable(q.uzasadnienie))+'</div>';
+  }
+  document.getElementById('btn-confirm').classList.add('hidden');
+  const next = document.getElementById('btn-next');
+  next.textContent = (idx+1 < quiz.length) ? 'Dalej 🐾' : 'Zobacz wynik 🏁';
+  next.classList.remove('hidden');
+}
+
+/* rozbija długie uzasadnienie na akapity a) b) c) d) — czytelniej na telefonie */
+function readable(s){
+  return s.replace(/\s+(?=[a-f]\)\s)/g, '\n\n').trim();
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function nextQuestion(){
+  idx++;
+  if(idx < quiz.length){ renderQuestion(); }
+  else { finish(); }
+}
+
+function finish(){
+  const pct = Math.round(good/quiz.length*100);
+  document.getElementById('ring').classList.remove('hidden');
+  document.querySelector('#screen-stats h2').textContent = 'Twój wynik';
+  document.getElementById('ring').style.setProperty('--pct', pct);
+  document.getElementById('s-pct').textContent = pct+'%';
+  document.getElementById('s-frac').textContent = good+'/'+quiz.length;
+  document.getElementById('s-cat').textContent = pct>=90?'😻':pct>=65?'😸':pct>=40?'😺':'😿';
+  const c = document.getElementById('s-comment');
+  c.textContent = pct>=65 ? '🎉 Zdane! Na prawdziwym egzaminie próg to 65%. Jesteś kocia mistrzyni! 💖' :
+                  '📖 Próg zdawalności na egzaminie to 65% — dasz radę, mrau! 🐾';
+  saveResult({data:stamp(), tryb:mode, wynik:good+'/'+quiz.length, procent:pct+'%'});
+  renderHistory(mode);
+  show('stats');
+}
+
+function renderHistory(filterMode){
+  document.getElementById('hist-title').textContent = filterMode
+    ? '🌸 Ostatnie wyniki — tryb: '+filterMode
+    : '🌸 Ostatnie wyniki (wszystkie tryby)';
+  const rows = readResults().filter(r => !filterMode || r.tryb === filterMode).slice(-10).reverse();
+  const tb = document.querySelector('#hist tbody');
+  tb.innerHTML = rows.length ? '' : '<tr><td colspan="4" style="color:var(--muted)">Brak zapisanych wyników — czas na pierwszy! 🐱</td></tr>';
+  for(const r of rows){
+    tb.innerHTML += `<tr><td>${escapeHtml(r.data)}</td><td>${escapeHtml(r.tryb)}</td><td>${escapeHtml(r.wynik)}</td><td>${escapeHtml(r.procent)}</td></tr>`;
+  }
+  const tools = document.getElementById('hist-tools');
+  tools.innerHTML = readResults().length
+    ? '<button class="btn ghost small" onclick="clearHistory()">🗑️ Wyczyść historię</button>'
+    : '';
+}
+
+function clearHistory(){
+  if(!confirm('Usunąć całą zapisaną historię wyników?')) return;
+  try { localStorage.removeItem(STORE); } catch(e){}
+  renderHistory(null);
+}
+
+function goStart(){ show('start'); }
+
+function goStats(){
+  document.getElementById('ring').classList.add('hidden');
+  document.getElementById('s-comment').textContent = '';
+  document.querySelector('#screen-stats h2').textContent = 'Statystyki 🐾';
+  renderHistory(null);
+  show('stats');
+}
+
+/* ── PWA: rejestracja service workera + podpowiedź instalacji ── */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+(function(){
+  const box = document.getElementById('install-box');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if(standalone) return;
+
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    box.classList.remove('hidden');
+    box.innerHTML = '<b>📲 Zainstaluj na urządzeniu</b><br>Dodaj quiz jako aplikację — działa też bez internetu.'
+      + '<br><button class="btn small" id="btn-install">Zainstaluj 🐾</button>';
+    document.getElementById('btn-install').onclick = async ()=>{
+      box.classList.add('hidden');
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+    };
+  });
+
+  const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(iOS){
+    box.classList.remove('hidden');
+    box.innerHTML = '<b>📲 Dodaj do ekranu początkowego</b><br>W Safari: przycisk <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b>. Quiz zadziała wtedy jak zwykła aplikacja, także offline.';
+  }
+})();
+</script>
+</body>
+</html>
