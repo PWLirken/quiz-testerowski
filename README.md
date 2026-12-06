@@ -28,6 +28,19 @@ icon-*.png               ikony aplikacji
 start-lokalnie.bat       test na komputerze
 ```
 
+## Egzaminy próbne
+
+Trzeci przycisk na ekranie startowym, **⏱️ Egzaminy próbne**, prowadzi do 6 zestawów (A–F).
+Każdy to 40 pytań w kolejności z arkusza ISTQB i 60 minut na całość, a próg zaliczenia to 65% (26/40).
+Zbiory E i F są tłumaczone z angielskiego. 26 dodatkowych pytań z A (A1–A26) zostaje tylko w trybach losowych.
+
+- W trakcie nie ma podpowiedzi: zaznaczasz, przechodzisz dalej, możesz wrócić i zmienić odpowiedź (siatka 1–40).
+- Zegar liczy od zapisanej godziny końca. Po 60 minutach egzamin kończy się sam, a puste pytania liczą się jako błędne.
+- Zamknięcie apki nie gubi egzaminu: na ekranie startowym pojawi się „Wznów”. Zegar w tym czasie leci dalej.
+- Na końcu: wynik, ZDANE/NIEZDANE, czas, wynik w rozdziałach sylabusa i przegląd odpowiedzi
+  (domyślnie tylko błędne, zwinięte; po rozwinięciu Twoja odpowiedź, poprawna i uzasadnienie).
+- Przegląd odpowiedzi jest dostępny tylko zaraz po egzaminie. Historia zapisuje sam wynik i czas.
+
 ---
 
 ## 1. Test na komputerze

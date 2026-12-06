@@ -1,5 +1,5 @@
 /* Natatkowy Quiz Testerowski - service worker (offline-first) */
-const CACHE = 'ntq-v1';
+const CACHE = 'ntq-v2';
 const ASSETS = [
   "./",
   "index.html",
