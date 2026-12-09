@@ -39,7 +39,9 @@ Zbiory E i F są tłumaczone z angielskiego. 26 dodatkowych pytań z A (A1–A26
 - Zamknięcie apki nie gubi egzaminu: na ekranie startowym pojawi się „Wznów”. Zegar w tym czasie leci dalej.
 - Na końcu: wynik, ZDANE/NIEZDANE, czas, wynik w rozdziałach sylabusa i przegląd odpowiedzi
   (domyślnie tylko błędne, zwinięte; po rozwinięciu Twoja odpowiedź, poprawna i uzasadnienie).
-- Przegląd odpowiedzi jest dostępny tylko zaraz po egzaminie. Historia zapisuje sam wynik i czas.
+- Każdy ukończony egzamin zapisuje się z odpowiedziami: w **📊 Statystykach** przy wyniku jest przycisk **🔍 Szczegóły**,
+  który otwiera ten sam przegląd (Twoja odpowiedź, poprawna, uzasadnienie). Egzaminy sprzed tej zmiany mają tylko wynik.
+- Statystyki pokazują 10 ostatnich wyników, przycisk **Pokaż więcej** odsłania kolejne.
 
 ---
 
